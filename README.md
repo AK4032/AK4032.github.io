@@ -8,9 +8,17 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 |------|------|
 | Name, LinkedIn, Google Scholar, GitHub | `_config.yml` |
 | Homepage bio | `index.md` |
+| Papers under Selected Research | `_data/papers.yml` |
+| Favorites on the homepage (hidden until you add some) | `_data/favorites.yml` |
+| Travel map pins | `_data/trips.yml` |
+| Travel diary | `pages/travel.md` |
+| Restaurant tiers | `_data/restaurants.yml` |
+| Festivals | `_data/festivals.yml` |
 | Tabs / navbar | `_layouts/default.html` |
-| Colors, fonts | `assets/css/style.css` |
-| Profile photo | replace `assets/imgs/profile.png` |
+| Navbar icons | `_includes/icons/` |
+| Light / dark switch | `assets/js/site.js` |
+| Colors, fonts | `assets/css/academic.css` (GitHub Pages uses `style.css` for its default theme) |
+| Profile photo and site icon | replace `assets/imgs/profile.png` |
 | CV | `pages/cv.md` (or link a PDF from the navbar) |
 | Blog / bookmarks pages | files in `pages/` |
 | General blog posts (bubbles) | files in `_posts/` |
@@ -46,7 +54,19 @@ excerpt: One or two sentences that appear on the bubble.
 
 3. Push to GitHub. A new bubble appears on the General blog page and links to `/blog/short-slug.html`.
 
-There is already a sample post at `_posts/2026-08-19-hello-from-the-blog.md`. Edit or delete that file when you write a real one.
+## Adding a paper, trip, restaurant, festival, or favorite
+
+Each file in `_data/` starts with comments that show the format. Copy the example, fill it in, and push.
+Google Scholar does not let websites read its listings, so a new paper has to be added to `_data/papers.yml` by hand.
+
+For a new trip, write the diary in `pages/travel.md`, then add its stops to `_data/trips.yml`.
+
+Math renders in blog posts. To use it on another page, add `math: true` to that page's header.
+
+## Previewing locally
+
+Run `bundle install` and `bundle exec jekyll serve`, then visit
+`http://localhost:4000`.
 
 ## Getting the site onto Google
 

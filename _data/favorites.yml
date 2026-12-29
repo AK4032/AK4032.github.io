@@ -1,0 +1,14 @@
+# Favorites shown on the homepage. The section is hidden while this file has no entries.
+# Copy the example below, remove the "# " from each line, and fill in your own.
+# Only "title" is required. Images go in assets/imgs/.
+#
+# - shelf: On rotation
+#   entries:
+#     - title: Track name
+#       detail: Artist
+#       link: https://open.spotify.com/...
+#       image: cover.jpg
+# - shelf: Favorite hikes
+#   entries:
+#     - title: Trail name
+#       detail: Where it is

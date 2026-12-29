@@ -1,0 +1,8 @@
+# Festivals, newest first. Copy the example, remove the "# " from each line, and fill it in.
+# Only "name" is required.
+#
+# - name: Festival name
+#   date: June 2026
+#   place: City
+#   sets: [Artist one, Artist two]
+#   note: A sentence or two about the weekend.

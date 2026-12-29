@@ -5,7 +5,7 @@ title: Blog
 
 # Blog
 
-Pages that do not belong under Travel, Restaurants, or Festivals.
+Pages that do not belong under [Travel]({{ '/pages/travel.html' | relative_url }}), [Restaurants]({{ '/pages/restaurants.html' | relative_url }}), or [Festivals]({{ '/pages/festivals.html' | relative_url }}).
 
 <div class="post-list">
 {% for post in site.posts %}

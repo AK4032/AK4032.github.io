@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Adi Krishnamoorthy
+wide: true
 ---
 
 <div class="home-hero">
@@ -12,3 +13,37 @@ title: Adi Krishnamoorthy
         <p>I grew up in Orange County, CA, and as such, I am a very outdoorsy person. Outside of research, I enjoy rock climbing, hiking, and weightlifting. I am also a longtime fan of EDM Music. If you would like to chat, you can reach me at adikpenn@gmail.com.</p>
     </div>
 </div>
+
+<!-- The papers listed here come from _data/papers.yml. -->
+<section class="home-section">
+    <h2>Selected Research</h2>
+    {% for paper in site.data.papers %}
+    <article class="paper">
+        <p class="paper-meta">{{ paper.venue }}, {{ paper.date }}</p>
+        <h3><a href="{{ paper.link }}">{{ paper.title }}</a></h3>
+        <p class="paper-authors">{{ paper.authors }}</p>
+        <p>{{ paper.summary }}</p>
+        {% if paper.pdf %}<p><a href="{{ paper.pdf }}">PDF</a></p>{% endif %}
+    </article>
+    {% endfor %}
+    <p><a href="{{ site.scholar }}">All papers on Google Scholar</a></p>
+</section>
+
+<!-- Favorites come from _data/favorites.yml. This section stays hidden until that file has entries. -->
+{% if site.data.favorites.size > 0 %}
+<section class="home-section">
+    <h2>Favorites</h2>
+    {% for shelf in site.data.favorites %}
+    <h3 class="shelf-title">{{ shelf.shelf }}</h3>
+    <ul class="shelf" tabindex="0" aria-label="{{ shelf.shelf }}">
+        {% for item in shelf.entries %}
+        <li>
+            {% if item.image %}<img src="{{ item.image | prepend: '/assets/imgs/' | relative_url }}" alt="" loading="lazy">{% endif %}
+            <strong>{% if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</strong>
+            {% if item.detail %}<span>{{ item.detail }}</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+</section>
+{% endif %}

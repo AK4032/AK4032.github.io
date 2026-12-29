@@ -4,11 +4,20 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% seo %}
-        <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+        <script>
+            try {
+                if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+            } catch {}
+        </script>
+        {% if page.map %}
+        <link rel="stylesheet" href="{{ '/assets/lib/leaflet/leaflet.css' | relative_url }}">
+        <script defer src="{{ '/assets/lib/leaflet/leaflet.js' | relative_url }}"></script>
+        <script defer src="{{ '/assets/js/travel-map.js' | relative_url }}"></script>
+        {% endif %}
+        <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+        <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
         <link rel="icon" href="{{ '/assets/imgs/profile.png' | relative_url }}" type="image/png">
+        {% if page.collection == "posts" or page.math %}
         <script>
             MathJax = {
                 tex: {
@@ -17,13 +26,14 @@
                 }
             };
         </script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+        {% endif %}
     </head>
     <body>
         <!--
           HOW TO CHANGE TABS
           1. Add or rename a link in the navbar below.
-          2. Create a matching markdown file in pages/ (see pages/travel.md for the template).
+          2. Create a matching markdown file in pages/ (see pages/bookmarks.md for the template).
           3. Set layout: default and a title in that file's front matter (the bit between ---).
           4. Home is index.md. Site-wide name/links live in _config.yml.
 
@@ -31,7 +41,7 @@
             <a href="/pages/my-topic.html">My Topic</a>
           plus a new file pages/my-topic.md
         -->
-        <div class="navbar">
+        <nav class="navbar" aria-label="Main">
             <a href="{{ '/' | relative_url }}">Home</a>
             <a href="{{ '/pages/cv.html' | relative_url }}">CV</a>
             <!-- To use a PDF instead: put the file in assets/docs/cv.pdf and change the link to /assets/docs/cv.pdf -->
@@ -46,13 +56,14 @@
             </div>
             <a href="{{ '/pages/bookmarks.html' | relative_url }}">Bookmarks</a>
             <div class="social-icons">
-                <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="{{ site.scholar }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-                <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a>
+                <a href="{{ site.scholar }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">{% include icons/google-scholar.svg %}</a>
+                <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{% include icons/github.svg %}</a>
+                <button class="theme" type="button" aria-label="Light mode" aria-pressed="false" title="Light / dark" hidden>{% include icons/sun.svg %}{% include icons/moon.svg %}</button>
             </div>
-        </div>
+        </nav>
 
-        <main markdown="1" class="container">
+        <main class="container{% unless page.wide %} prose{% endunless %}">
             {% if page.collection == "posts" %}
             <p class="post-meta">{{ page.date | date: "%B %d, %Y" }}</p>
             <h1>{{ page.title }}</h1>
