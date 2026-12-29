@@ -1,13 +1,31 @@
-# Chicago restaurants by tier. Replace [] with a list, for example:
-#
-# S:
-#   - name: Restaurant name
-#     area: Neighborhood
-#     note: What to order
-#     link: https://...
-#
-# Only "name" is required.
-S: []
-A: []
-B: []
-C: []
+# Chicago restaurants by tier, in the order they appear.
+#   icon: a flag or food emoji
+#   food: the same thing in words, for screen readers and when you hover over the icon
+S:
+  - { name: "Au Cheval", area: "Fulton Market District", icon: "🇺🇸", food: "American" }
+  - { name: "Rendang Republic", area: "Lake View East", icon: "🇮🇩", food: "Indonesian" }
+  - { name: "Kasama", area: "West Town", icon: "🇵🇭", food: "Filipino" }
+  - { name: "YooYee", area: "Uptown", icon: "🇨🇳", food: "Chinese" }
+  - { name: "El Milagro Tortilla", area: "Pilsen", icon: "🇲🇽", food: "Mexican" }
+A:
+  - { name: "Taco Maya", area: "South Loop", icon: "🇲🇽", food: "Mexican" }
+  - { name: "Da Local Boy", area: "South Loop", icon: "🌺", food: "Hawaiian" }
+  - { name: "Cubaneo", area: "Lake View East", icon: "🇨🇺", food: "Cuban" }
+  - { name: "Kookkook Khao Man Kai", area: "Lincoln Park", icon: "🇹🇭", food: "Thai" }
+  - { name: "KALA Modern Greek", area: "Lincoln Park", icon: "🇬🇷", food: "Greek" }
+B:
+  - { name: "Lou Malnati's Deep Dish Pizza", area: "River North", icon: "🍕", food: "Pizza" }
+  - { name: "ROOP Chicago", area: "West Loop", icon: "🇮🇳", food: "Indian" }
+  - { name: "14 Parish", area: "Hyde Park", icon: "🇯🇲", food: "Jamaican" }
+  - { name: "Monarch and Lion", area: "Streeterville", icon: "🇬🇧", food: "British" }
+  - { name: "Ema", area: "River North", icon: "🧆", food: "Middle Eastern" }
+C:
+  - { name: "Eto'o Modern Asian", area: "Hyde Park", icon: "🇹🇭", food: "Thai" }
+  - { name: "Green Street Smoked Meats", area: "Fulton Market District", icon: "🥩", food: "Smoked meats" }
+  - { name: "Medici on 57th", area: "Hyde Park", icon: "🥪", food: "Sandwiches" }
+  - { name: "Noodles Etc", area: "Hyde Park", icon: "🍜", food: "Noodles" }
+  - { name: "Billy Goat Tavern", area: "River North", icon: "🍔", food: "Burgers" }
+D:
+  - { name: "Gareeb Nawaz Restaurant", area: "Little India", icon: "🇮🇳", food: "Indian" }
+  - { name: "Shinju Sushi", area: "Hyde Park", icon: "🇯🇵", food: "Japanese" }
+  - { name: "Strings Ramen", area: "Hyde Park", icon: "🇯🇵", food: "Japanese" }

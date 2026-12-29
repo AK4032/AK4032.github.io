@@ -8,6 +8,7 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 |------|------|
 | Name, LinkedIn, Google Scholar, GitHub | `_config.yml` |
 | Homepage bio | `index.md` |
+| Animated introduction | the `roles` line in `index.md` |
 | Papers under Selected Research | `_data/papers.yml` |
 | Favorites on the homepage (hidden until you add some) | `_data/favorites.yml` |
 | Travel map pins | `_data/trips.yml` |
