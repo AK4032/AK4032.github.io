@@ -1,0 +1,13 @@
+# Chicago restaurants by tier. Replace [] with a list, for example:
+#
+# S:
+#   - name: Restaurant name
+#     area: Neighborhood
+#     note: What to order
+#     link: https://...
+#
+# Only "name" is required.
+S: []
+A: []
+B: []
+C: []
