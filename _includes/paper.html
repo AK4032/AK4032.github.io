@@ -1,0 +1,7 @@
+<article class="paper">
+    <p class="paper-meta">{{ include.paper.venue }}, {{ include.paper.date | date: "%B %Y" }}</p>
+    <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title }}</a></h3>
+    <p class="paper-authors">{{ include.paper.authors }}</p>
+    <p>{{ include.paper.summary }}</p>
+    <p class="paper-links"><a href="{{ include.paper.url | relative_url }}">Interactive explanation</a>{% for link in include.paper.links %}<a href="{{ link.url }}">{{ link.name }}</a>{% endfor %}</p>
+</article>

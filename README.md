@@ -8,7 +8,9 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 |------|------|
 | Name, LinkedIn, Google Scholar, GitHub | `_config.yml` |
 | Homepage bio | `index.md` |
-| Papers under Selected Research | `_data/papers.yml` |
+| Animated introduction | the `roles` line in `index.md` |
+| Research papers and their pages | files in `_research/` |
+| Research demos | `assets/js/research/` |
 | Favorites on the homepage (hidden until you add some) | `_data/favorites.yml` |
 | Travel map pins | `_data/trips.yml` |
 | Travel diary | `pages/travel.md` |
@@ -54,14 +56,19 @@ excerpt: One or two sentences that appear on the bubble.
 
 3. Push to GitHub. A new bubble appears on the General blog page and links to `/blog/short-slug.html`.
 
-## Adding a paper, trip, restaurant, festival, or favorite
+## Adding a paper
+
+Copy a file in `_research/`, then change the details at the top and the text below them. Remove the `script` line unless the page has a demo.
+The homepage always shows the paper with the newest `date`, and its title links to the first entry under `links`. `kind` decides the heading it appears under on the Research page: `Working paper`, `Publication` or `Undergraduate thesis`.
+
+Google Scholar does not let websites read its listings, so new papers have to be added by hand.
+
+## Adding a trip, restaurant, festival, or favorite
 
 Each file in `_data/` starts with comments that show the format. Copy the example, fill it in, and push.
-Google Scholar does not let websites read its listings, so a new paper has to be added to `_data/papers.yml` by hand.
-
 For a new trip, write the diary in `pages/travel.md`, then add its stops to `_data/trips.yml`.
 
-Math renders in blog posts. To use it on another page, add `math: true` to that page's header.
+Math renders in blog posts and research pages. To use it on another page, add `math: true` to that page's header.
 
 ## Previewing locally
 

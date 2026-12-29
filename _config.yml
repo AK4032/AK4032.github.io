@@ -21,7 +21,18 @@ author:
 kramdown:
   math_engine: mathjax
 
+collections:
+  research:
+    output: true
+    permalink: /research/:name.html
+
 defaults:
+  - scope:
+      path: ""
+      type: research
+    values:
+      layout: default
+      math: true
   - scope:
       path: ""
       type: posts
