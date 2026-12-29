@@ -11,7 +11,7 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 | Email and profile icons | `_includes/contact.html` |
 | Tabs / navbar | `_layouts/default.html` |
 | Theme switch, mobile menu, section highlighting | `assets/js/site.js` |
-| Colors, fonts | `assets/css/style.css` |
+| Colors, fonts | `assets/css/academic.css` (GitHub Pages uses `style.css` for its default theme) |
 | Homepage artwork / site icon | `assets/imgs/surface.webp` / `assets/imgs/profile.png` |
 | CV | `pages/cv.md` (or link a PDF from the navbar) |
 | Blog / bookmarks pages | files in `pages/` |
