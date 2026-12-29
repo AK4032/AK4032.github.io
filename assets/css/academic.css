@@ -19,6 +19,13 @@
     font-display: swap;
 }
 
+/* Windows browsers have no flag emojis. The range limits this font to flags. */
+@font-face {
+    font-family: Flags;
+    src: url("../fonts/flags.woff2") format("woff2");
+    unicode-range: U+1F1E6-1F1FF;
+}
+
 :root {
     color-scheme: dark;
     --bg: #0e0d16;
@@ -126,6 +133,14 @@ button { color: inherit; font: inherit; cursor: pointer; background: none; borde
 }
 .home-hero h1 { margin-bottom: .45em; }
 .home-hero p:last-child { margin-bottom: 0; }
+.home-hero .roles { margin-bottom: .1rem; font: 500 1.45rem/1.4 var(--serif); color: var(--title); }
+.role { display: inline-block; color: var(--accent); }
+.role[hidden] { display: none; }
+.home-hero .location { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+    .role { animation: role-in .45s ease-out; }
+}
+@keyframes role-in { from { opacity: 0; transform: translateY(.6em); } }
 .home-section { margin-top: 3.5rem; }
 .home-section h2 { padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 .paper { margin: 1.5rem 0; max-width: 54rem; }
@@ -154,7 +169,7 @@ button { color: inherit; font: inherit; cursor: pointer; background: none; borde
     line-height: 1.35;
 }
 .shelf img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: .7rem; }
-.shelf span, .tier span { color: var(--muted); font-size: .9rem; }
+.shelf span, .tier span:not(.food) { color: var(--muted); font-size: .9rem; }
 .site-updated {
     width: 100%;
     max-width: 1200px;
@@ -219,9 +234,11 @@ button { color: inherit; font: inherit; cursor: pointer; background: none; borde
 .tier-a { --tier: #ffc98b; }
 .tier-b { --tier: #f3e38a; }
 .tier-c { --tier: #a9dfa6; }
-.tier ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem 1.5rem; margin: 0; padding: 1.1rem 1.3rem; list-style: none; }
-.tier li p { margin: .15rem 0 0; font-size: .95rem; line-height: 1.45; }
-.tier span { display: block; }
+.tier-d { --tier: #a5cdf5; }
+.tier ul { flex: 1; min-width: 0; margin: 0; padding: .35rem 1.3rem; list-style: none; }
+.tier li { display: grid; grid-template-columns: 1.25fr 1fr 2rem; gap: 0 1rem; align-items: center; padding: .6rem 0; }
+.tier li + li { border-top: 1px solid var(--line); }
+.tier .food { font: 1.5rem/1 Flags, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; text-align: right; }
 .empty { margin: 0; padding: 1.5rem 1.3rem; color: var(--muted); }
 .festival { margin-top: 2.5rem; }
 .prose .festival h2 { margin-bottom: .2em; }
@@ -262,4 +279,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 1.5em 0; }
     .social-icons a, .theme { padding: 10px 14px; }
     .dropdown-menu a { padding: 10px 16px; }
     .prose .tier h2 { flex-basis: 3.25rem; }
+    .tier ul { padding-inline: 1rem; }
+    .tier li { grid-template-columns: 1fr 2rem; line-height: 1.4; }
+    .tier .food { grid-area: 1 / 2 / 3; }
 }
