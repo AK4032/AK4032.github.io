@@ -1,11 +1,20 @@
 ---
 layout: default
 title: Travel
+map: true
 ---
 
 # My Travel Blog
 
 The places I have been, and my diary from the road.
+
+<!-- The pins on this map come from _data/trips.yml. -->
+<div class="trip-buttons" role="group" aria-label="Show on map" hidden>
+{% for trip in site.data.trips %}<button type="button" data-trip="{{ forloop.index0 }}">{{ trip.name }} <span>{{ trip.dates }}</span></button>{% endfor %}
+<button type="button">All trips</button>
+</div>
+<div id="travel-map" data-routes="{{ '/assets/routes/' | relative_url }}" role="region" aria-label="Map of places in this diary" hidden></div>
+<script type="application/json" id="trips">{{ site.data.trips | jsonify }}</script>
 
 ## Japan
 

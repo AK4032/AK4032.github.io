@@ -1,0 +1,37 @@
+# Pins on the travel map, in the order you visited them.
+#   diary: the diary heading a pin links to, in lowercase with hyphens
+#          ("### June 20, 2026" in pages/travel.md becomes june-20-2026)
+#   lat/lng: right-click a spot in Google Maps to copy these
+#   route: optional file in assets/routes/ with the road to draw, as [[lat, lng], ...]
+- name: Tokyo
+  dates: June 2026
+  stops:
+    - { name: "Haneda Airport", date: "June 20", diary: june-20-2026, lat: 35.5457, lng: 139.7761 }
+    - { name: "Shinjuku", date: "June 20", diary: june-20-2026, lat: 35.6896, lng: 139.7005 }
+    - { name: "Senso-ji, Asakusa", date: "June 21", diary: june-21-2026, lat: 35.7134, lng: 139.7955 }
+    - { name: "Roppongi Hills", date: "June 21", diary: june-21-2026, lat: 35.6602, lng: 139.7298 }
+    - { name: "teamLab Planets", date: "June 22", diary: june-22-2026, lat: 35.6494, lng: 139.7897 }
+    - { name: "Ginza", date: "June 22", diary: june-22-2026, lat: 35.6724, lng: 139.7638 }
+    - { name: "Tokyo Station", date: "June 22", diary: june-22-2026, lat: 35.6832, lng: 139.7669 }
+    - { name: "Shibuya Crossing", date: "June 22", diary: june-22-2026, lat: 35.6595, lng: 139.7005 }
+
+- name: Kyoto
+  dates: June 2026
+  stops:
+    - { name: "Kyoto", date: "June 23", diary: june-23-2026, lat: 34.9867, lng: 135.7584 }
+
+- name: Eastern Sierra
+  dates: March 2026
+  route: eastern-sierra.json
+  stops:
+    - { name: "San Diego (UTC)", date: "March 16", diary: march-16-2026, lat: 32.8710, lng: -117.2106 }
+    - { name: "Fossil Falls", date: "March 16", diary: march-16-2026, lat: 35.9698, lng: -117.9090 }
+    - { name: "Lone Pine", date: "March 16", diary: march-16-2026, lat: 36.6060, lng: -118.0629 }
+    - { name: "Mobius Arch, Alabama Hills", date: "March 16 and 17", diary: march-17-2026, lat: 36.6114, lng: -118.1248 }
+    - { name: "Bishop", date: "March 17", diary: march-17-2026, lat: 37.3637, lng: -118.3952 }
+    - { name: "Crowley Lake columns", date: "March 17", diary: march-17-2026, lat: 37.6095, lng: -118.7199 }
+    - { name: "Mammoth Lakes", date: "March 17", diary: march-17-2026, lat: 37.6433, lng: -118.9668 }
+    - { name: "Mono Lake", date: "March 18", diary: march-18-2026, lat: 37.9673, lng: -119.1211 }
+    - { name: "Red Rock Canyon State Park", date: "March 18", diary: march-18-2026, lat: 35.3815, lng: -117.9792 }
+    - { name: "Bakersfield", date: "March 18", diary: march-18-2026, lat: 35.3739, lng: -119.0194 }
+    - { name: "Pepperdine University, Malibu", date: "March 19", diary: march-19-2026, lat: 34.0360, lng: -118.7070 }
