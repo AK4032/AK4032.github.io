@@ -4,11 +4,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% seo %}
+        <script>
+            try {
+                if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+            } catch {}
+        </script>
         <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+        <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
         <link rel="icon" href="{{ '/assets/imgs/profile.png' | relative_url }}" type="image/png">
+        {% if page.collection == "posts" or page.math %}
         <script>
             MathJax = {
                 tex: {
@@ -17,50 +21,56 @@
                 }
             };
         </script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+        {% endif %}
     </head>
-    <body>
-        <!--
-          HOW TO CHANGE TABS
-          1. Add or rename a link in the navbar below.
-          2. Create a matching markdown file in pages/ (see pages/travel.md for the template).
-          3. Set layout: default and a title in that file's front matter (the bit between ---).
-          4. Home is index.md. Site-wide name/links live in _config.yml.
-
-          Example Blog item:
-            <a href="/pages/my-topic.html">My Topic</a>
-          plus a new file pages/my-topic.md
-        -->
-        <div class="navbar">
-            <a href="{{ '/' | relative_url }}">Home</a>
-            <a href="{{ '/pages/cv.html' | relative_url }}">CV</a>
-            <!-- To use a PDF instead: put the file in assets/docs/cv.pdf and change the link to /assets/docs/cv.pdf -->
-            <div class="dropdown">
-                <a href="{{ '/pages/blog.html' | relative_url }}" class="dropdown-toggle">Blog</a>
-                <div class="dropdown-menu">
-                    <a href="{{ '/pages/blog.html' | relative_url }}">General</a>
-                    <a href="{{ '/pages/travel.html' | relative_url }}">Travel</a>
-                    <a href="{{ '/pages/restaurants.html' | relative_url }}">Restaurants</a>
-                    <a href="{{ '/pages/festivals.html' | relative_url }}">Festivals! :)</a>
+    <body id="top">
+        <header class="masthead">
+            <nav class="wrap navbar" aria-label="Main">
+                <a class="monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.name }} home">AK<span>.</span></a>
+                <div class="nav-links" id="nav-links">
+                    <a href="{{ '/' | relative_url }}" {% if page.home %}aria-current="page"{% endif %}>Home</a>
+                    <a href="{{ '/' | relative_url }}#research">Research</a>
+                    <a href="{{ '/' | relative_url }}#education">Education</a>
+                    <a href="{{ '/pages/cv.html' | relative_url }}" {% if page.url == '/pages/cv.html' %}aria-current="page"{% endif %}>CV</a>
+                    <div class="blog-nav" {% if page.collection == 'posts' or page.url == '/pages/blog.html' or page.url == '/pages/travel.html' or page.url == '/pages/restaurants.html' or page.url == '/pages/festivals.html' %}data-active{% endif %}>
+                        <a href="{{ '/pages/blog.html' | relative_url }}">Blog</a>
+                        <details>
+                            <summary aria-label="Blog categories">
+                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                            </summary>
+                            <div class="categories">
+                                <a href="{{ '/pages/blog.html' | relative_url }}">General</a>
+                                <a href="{{ '/pages/travel.html' | relative_url }}">Travel</a>
+                                <a href="{{ '/pages/restaurants.html' | relative_url }}">Restaurants</a>
+                                <a href="{{ '/pages/festivals.html' | relative_url }}">Festivals! :)</a>
+                            </div>
+                        </details>
+                    </div>
+                    <a href="{{ '/pages/bookmarks.html' | relative_url }}" {% if page.url == '/pages/bookmarks.html' %}aria-current="page"{% endif %}>Bookmarks</a>
                 </div>
-            </div>
-            <a href="{{ '/pages/bookmarks.html' | relative_url }}">Bookmarks</a>
-            <div class="social-icons">
-                <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="{{ site.scholar }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-                <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            </div>
-        </div>
+                <button class="theme" type="button" aria-label="Light mode" aria-pressed="false" hidden>
+                    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+                        <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+                    </svg>
+                </button>
+                <button class="menu" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav-links" hidden>
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+            </nav>
+        </header>
 
-        <main markdown="1" class="container">
+        <main class="wrap {% unless page.home %}prose{% endunless %}">
             {% if page.collection == "posts" %}
             <p class="post-meta">{{ page.date | date: "%B %d, %Y" }}</p>
             <h1>{{ page.title }}</h1>
             {% endif %}
             {{ content }}
         </main>
-        {% if page.url == "/" or page.url == "/index.html" %}
-        <footer class="site-updated">Last updated {{ site.time | date: "%B %d, %Y" }}</footer>
-        {% endif %}
+        <footer class="wrap site-footer">
+            <span>{{ site.name }} &middot; {{ site.time | date: "%Y" }}</span>
+            {% if page.home %}Last updated {{ site.time | date: "%B %-d, %Y" }}{% else %}{% include contact.html %}{% endif %}
+        </footer>
     </body>
 </html>

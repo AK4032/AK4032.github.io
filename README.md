@@ -7,10 +7,12 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 | What | File |
 |------|------|
 | Name, LinkedIn, Google Scholar, GitHub | `_config.yml` |
-| Homepage bio | `index.md` |
+| Homepage bio, education timeline, personal interests | `index.md` |
+| Email and profile icons | `_includes/contact.html` |
 | Tabs / navbar | `_layouts/default.html` |
+| Theme switch, mobile menu, section highlighting | `assets/js/site.js` |
 | Colors, fonts | `assets/css/style.css` |
-| Profile photo | replace `assets/imgs/profile.png` |
+| Homepage artwork / site icon | `assets/imgs/surface.webp` / `assets/imgs/profile.png` |
 | CV | `pages/cv.md` (or link a PDF from the navbar) |
 | Blog / bookmarks pages | files in `pages/` |
 | General blog posts (bubbles) | files in `_posts/` |
@@ -46,7 +48,23 @@ excerpt: One or two sentences that appear on the bubble.
 
 3. Push to GitHub. A new bubble appears on the General blog page and links to `/blog/short-slug.html`.
 
-There is already a sample post at `_posts/2026-08-19-hello-from-the-blog.md`. Edit or delete that file when you write a real one.
+## Featuring a post under Selected Research
+
+Add these fields inside the post's existing front matter:
+
+```yaml
+feature: Honors thesis
+illustration: helix
+summary: Using Markov chains and differential equations to model a selective sweep.
+```
+
+The homepage links to the post and uses its title and year. Use `feature_title` for a
+different card title. For `illustration`, use `helix`, `codes`, or the filename of a
+new WebP image in `assets/imgs/` without its extension. Remove `feature` to unlist
+the card without removing the post from the blog.
+
+To preview locally, run `bundle install` and `bundle exec jekyll serve`, then visit
+`http://localhost:4000`. The fonts are served locally with licenses in `assets/fonts/`.
 
 ## Getting the site onto Google
 
