@@ -1,0 +1,9 @@
+# Papers under "Selected Research" on the homepage, in the order they appear.
+# When a new paper goes up on Google Scholar, replace this entry (or add one above it).
+- title: "Thinking Harder Doesn't Lead to Better Choices: Reasoning Effort Increases the Confidence but Not the Correctness of LLM Shopping Agents"
+  authors: Adi Krishnamoorthy, X.Y. Han
+  venue: arXiv preprint
+  date: November 2026
+  link: https://arxiv.org/abs/2611.22033
+  pdf: https://arxiv.org/pdf/2611.22033
+  summary: Does asking an AI shopping agent to think harder help it pick better products? Across ten frontier models and three product-choice benchmarks, more reasoning effort raised the models' confidence without a meaningful gain in correctness.

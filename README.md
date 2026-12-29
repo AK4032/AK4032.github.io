@@ -7,12 +7,18 @@ Personal website, deployed with GitHub Pages: [https://ak4032.github.io](https:/
 | What | File |
 |------|------|
 | Name, LinkedIn, Google Scholar, GitHub | `_config.yml` |
-| Homepage bio, education timeline, personal interests | `index.md` |
-| Email and profile icons | `_includes/contact.html` |
+| Homepage bio | `index.md` |
+| Papers under Selected Research | `_data/papers.yml` |
+| Favorites on the homepage (hidden until you add some) | `_data/favorites.yml` |
+| Travel map pins | `_data/trips.yml` |
+| Travel diary | `pages/travel.md` |
+| Restaurant tiers | `_data/restaurants.yml` |
+| Festivals | `_data/festivals.yml` |
 | Tabs / navbar | `_layouts/default.html` |
-| Theme switch, mobile menu, section highlighting | `assets/js/site.js` |
+| Navbar icons | `_includes/icons/` |
+| Light / dark switch | `assets/js/site.js` |
 | Colors, fonts | `assets/css/academic.css` (GitHub Pages uses `style.css` for its default theme) |
-| Homepage artwork / site icon | `assets/imgs/surface.webp` / `assets/imgs/profile.png` |
+| Profile photo and site icon | replace `assets/imgs/profile.png` |
 | CV | `pages/cv.md` (or link a PDF from the navbar) |
 | Blog / bookmarks pages | files in `pages/` |
 | General blog posts (bubbles) | files in `_posts/` |
@@ -48,23 +54,19 @@ excerpt: One or two sentences that appear on the bubble.
 
 3. Push to GitHub. A new bubble appears on the General blog page and links to `/blog/short-slug.html`.
 
-## Featuring a post under Selected Research
+## Adding a paper, trip, restaurant, festival, or favorite
 
-Add these fields inside the post's existing front matter:
+Each file in `_data/` starts with comments that show the format. Copy the example, fill it in, and push.
+Google Scholar does not let websites read its listings, so a new paper has to be added to `_data/papers.yml` by hand.
 
-```yaml
-feature: Honors thesis
-illustration: helix
-summary: Using Markov chains and differential equations to model a selective sweep.
-```
+For a new trip, write the diary in `pages/travel.md`, then add its stops to `_data/trips.yml`.
 
-The homepage links to the post and uses its title and year. Use `feature_title` for a
-different card title. For `illustration`, use `helix`, `codes`, or the filename of a
-new WebP image in `assets/imgs/` without its extension. Remove `feature` to unlist
-the card without removing the post from the blog.
+Math renders in blog posts. To use it on another page, add `math: true` to that page's header.
 
-To preview locally, run `bundle install` and `bundle exec jekyll serve`, then visit
-`http://localhost:4000`. The fonts are served locally with licenses in `assets/fonts/`.
+## Previewing locally
+
+Run `bundle install` and `bundle exec jekyll serve`, then visit
+`http://localhost:4000`.
 
 ## Getting the site onto Google
 
