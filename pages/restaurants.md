@@ -14,9 +14,9 @@ title: Chicago Restaurants
     <ul>
         {% for place in tier[1] %}
         <li>
-            <strong>{% if place.link %}<a href="{{ place.link }}">{{ place.name }}</a>{% else %}{{ place.name }}{% endif %}</strong>
-            {% if place.area %}<span>{{ place.area }}</span>{% endif %}
-            {% if place.note %}<p>{{ place.note }}</p>{% endif %}
+            <strong>{{ place.name }}</strong>
+            <span>{{ place.area }}</span>
+            <span class="food" role="img" aria-label="{{ place.food }}" title="{{ place.food }}">{{ place.icon }}</span>
         </li>
         {% endfor %}
     </ul>

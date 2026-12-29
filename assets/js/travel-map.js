@@ -1,6 +1,6 @@
 const mapBox = document.querySelector('#travel-map');
 const trips = JSON.parse(document.querySelector('#trips').textContent);
-const tripButtons = document.querySelector('.trip-buttons');
+const tripButtons = document.querySelector('.choices');
 mapBox.hidden = tripButtons.hidden = false;
 
 const map = L.map(mapBox, {
