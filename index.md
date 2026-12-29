@@ -9,24 +9,26 @@ wide: true
     <img src="{{ '/assets/imgs/profile.png' | relative_url }}" alt="Adi Krishnamoorthy">
     <div>
         <h1>Adi Krishnamoorthy</h1>
+        <!-- The animated introduction. Add, remove or reorder the roles here. -->
+        <p class="roles">I am <span class="role">a PhD student</span><span class="role" hidden>a researcher</span><span class="role" hidden>a mathematician</span><span class="role" hidden>a rock climber</span><span class="role" hidden>a hiker</span><span class="role" hidden>an EDM enthusiast</span><span class="role" hidden>an amateur foodie</span></p>
+        <p class="location">Currently in Chicago, IL.</p>
         <p>I am a first-year PhD student at the <a href="https://www.chicagobooth.edu/">University of Chicago Booth School of Business</a>, with a concentration in Management Science and Operations Management. Before my PhD, I graduated from <a href="https://ucsd.edu/">UC San Diego</a> in 2025 with a B.S. with Honors in Mathematics and Computer Science and a minor in Economics. My research interests are in applied AI and stochastic modeling. </p>
         <p>I grew up in Orange County, CA, and as such, I am a very outdoorsy person. Outside of research, I enjoy rock climbing, hiking, and weightlifting. I am also a longtime fan of EDM Music. If you would like to chat, you can reach me at adikpenn@gmail.com.</p>
     </div>
 </div>
 
-<!-- The papers listed here come from _data/papers.yml. -->
+<!-- This shows the newest paper in _research/. -->
 <section class="home-section">
     <h2>Selected Research</h2>
-    {% for paper in site.data.papers %}
+    {% assign newest = site.research | sort: "date" | last %}
     <article class="paper">
-        <p class="paper-meta">{{ paper.venue }}, {{ paper.date }}</p>
-        <h3><a href="{{ paper.link }}">{{ paper.title }}</a></h3>
-        <p class="paper-authors">{{ paper.authors }}</p>
-        <p>{{ paper.summary }}</p>
-        {% if paper.pdf %}<p><a href="{{ paper.pdf }}">PDF</a></p>{% endif %}
+        <p class="paper-meta">{{ newest.venue }}, {{ newest.date | date: "%B %Y" }}</p>
+        <h3><a href="{{ newest.links.first.url }}">{{ newest.title }}</a></h3>
+        <p class="paper-authors">{{ newest.authors }}</p>
+        <p>{{ newest.summary }}</p>
+        <p class="paper-links"><a href="{{ newest.url | relative_url }}">Interactive explanation</a>{% for link in newest.links %}<a href="{{ link.url }}">{{ link.name }}</a>{% endfor %}</p>
     </article>
-    {% endfor %}
-    <p><a href="{{ site.scholar }}">All papers on Google Scholar</a></p>
+    <p class="paper-links"><a href="{{ '/pages/research.html' | relative_url }}">All my research</a><a href="{{ site.scholar }}">Google Scholar</a></p>
 </section>
 
 <!-- Favorites come from _data/favorites.yml. This section stays hidden until that file has entries. -->
