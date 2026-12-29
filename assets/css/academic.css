@@ -125,18 +125,21 @@ button { color: inherit; font: inherit; cursor: pointer; background: none; borde
     padding: 40px;
 }
 .home-hero { display: flex; justify-content: center; align-items: center; gap: 40px; }
-.home-hero img {
-    width: 45%;
-    max-width: 420px;
+.portrait { flex: none; width: 37.5%; max-width: 420px; text-align: center; }
+.portrait img {
+    width: 100%;
     border-radius: 12px;
     box-shadow: 0 0 32px rgba(168, 85, 247, .35);
 }
 .home-hero h1 { margin-bottom: .45em; }
-.home-hero p:last-child { margin-bottom: 0; }
-.home-hero .roles { margin-bottom: .1rem; font: 500 1.45rem/1.4 var(--serif); color: var(--title); }
-.role { display: inline-block; color: var(--accent); }
+.portrait .roles { margin: 1.1rem 0 0; font: 500 1.45rem/1.4 var(--serif); color: var(--title); }
+/* The fixed width keeps "I am" still while the roles change. */
+.role { display: inline-block; min-width: 7.1em; text-align: left; color: var(--accent); }
 .role[hidden] { display: none; }
-.home-hero .location { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.places { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; padding: 0; list-style: none; color: var(--title); }
+.places li { display: flex; align-items: center; gap: .45rem; }
+.places svg { width: 1.2rem; height: 1.2rem; color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
     .role { animation: role-in .45s ease-out; }
 }
@@ -269,7 +272,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 1.5em 0; }
     .container { padding: 30px 20px; }
     .site-updated { padding-inline: 20px; }
     .home-hero { flex-direction: column; text-align: center; gap: 24px; }
-    .home-hero img { width: 80%; }
+    .portrait { width: 80%; }
+    .places { justify-content: center; }
 }
 
 @media (max-width: 560px) {
