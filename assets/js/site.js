@@ -27,7 +27,7 @@ function setMenu(open) {
 
 menu.addEventListener('click', () => {
     setMenu(!links.classList.contains('open'));
-    if (links.classList.contains('open')) links.querySelector('a').focus();
+    if (links.classList.contains('open')) links.querySelector('a').focus({preventScroll: true});
 });
 
 document.addEventListener('click', event => {
@@ -38,10 +38,10 @@ document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     if (categories.open) {
         categories.open = false;
-        categories.querySelector('summary').focus();
+        categories.querySelector('summary').focus({preventScroll: true});
     } else if (links.classList.contains('open')) {
         setMenu(false);
-        menu.focus();
+        menu.focus({preventScroll: true});
     }
 });
 nav.addEventListener('focusout', event => {
