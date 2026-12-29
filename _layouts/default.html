@@ -12,10 +12,11 @@
         {% if page.map %}
         <link rel="stylesheet" href="{{ '/assets/lib/leaflet/leaflet.css' | relative_url }}">
         <script defer src="{{ '/assets/lib/leaflet/leaflet.js' | relative_url }}"></script>
-        <script defer src="{{ '/assets/js/travel-map.js' | relative_url }}"></script>
+        <script defer src="{{ '/assets/js/travel-map.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
         {% endif %}
-        <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-        <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+        {% comment %} The version makes browsers load new styles and scripts after each update, instead of a saved copy. {% endcomment %}
+        <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
         <link rel="icon" href="{{ '/assets/imgs/profile.png' | relative_url }}" type="image/png">
         {% if page.collection == "posts" or page.math %}
         <script>
