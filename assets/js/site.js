@@ -11,3 +11,15 @@ theme.addEventListener('click', () => {
         // Private browsing can disable storage. The theme still works for this page.
     }
 });
+
+const roles = document.querySelectorAll('.role');
+if (roles.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const line = roles[0].parentElement;
+    let current = 0;
+    setInterval(() => {
+        if (line.matches(':hover')) return;
+        roles[current].hidden = true;
+        current = (current + 1) % roles.length;
+        roles[current].hidden = false;
+    }, 2200);
+}
