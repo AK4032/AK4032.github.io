@@ -126,22 +126,26 @@ button { color: inherit; font: inherit; cursor: pointer; background: none; borde
     margin: 0 auto;
     padding: 40px;
 }
-.home-hero { display: flex; justify-content: center; align-items: center; gap: 40px; }
-.portrait { flex: none; width: 37.5%; max-width: 420px; text-align: center; }
-.portrait img {
+.home-hero { display: grid; grid-template: "picture bio" auto "roles places" auto / 37.5% 1fr; gap: 1rem 40px; align-items: center; }
+.home-hero img {
+    grid-area: picture;
+    align-self: end;
     width: 100%;
     border-radius: 12px;
     box-shadow: 0 0 32px rgba(168, 85, 247, .35);
 }
+.bio { grid-area: bio; }
+.bio p:last-child { margin-bottom: 0; }
 .home-hero h1 { margin-bottom: .45em; }
-.portrait .roles { margin: 1.1rem 0 0; font: 500 1.45rem/1.4 var(--serif); color: var(--title); }
+.roles, .places { font: 500 .95rem/1.4 var(--serif); }
+.home-hero .roles { grid-area: roles; margin: 0; text-align: center; color: var(--title); }
 /* The fixed width keeps "I am" still while the roles change. */
 .role { display: inline-block; min-width: 7.1em; text-align: left; color: var(--accent); }
 .role[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.places { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; padding: 0; list-style: none; color: var(--title); }
-.places li { display: flex; align-items: center; gap: .45rem; }
-.places svg { width: 1.2rem; height: 1.2rem; color: var(--accent); }
+.places { grid-area: places; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; padding: 0; list-style: none; color: var(--accent); }
+.places li { display: flex; align-items: center; gap: .4rem; }
+.places svg { width: 1rem; height: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
     .role { animation: role-in .45s ease-out; }
 }
@@ -346,8 +350,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 1.5em 0; }
 @media (max-width: 800px) {
     .container { padding: 30px 20px; }
     .site-updated { padding-inline: 20px; }
-    .home-hero { flex-direction: column; text-align: center; gap: 24px; }
-    .portrait { width: 80%; }
+    .home-hero { grid-template: "picture" "roles" "bio" "places" / 1fr; text-align: center; }
+    .home-hero img { width: 80%; justify-self: center; }
     .places { justify-content: center; }
 }
 
