@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Tin Fish and Crackers
-date: 2026-12-30
+date: 2026-07-27
 excerpt: In my fourth year of UCSD, one of my best friends and I had a really nice nightly tradition.
 ---
 
