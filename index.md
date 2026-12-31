@@ -20,19 +20,18 @@ wide: true
     </ul>
 </div>
 
-<!-- The papers listed here come from _data/papers.yml. -->
+<!-- This shows the newest paper in _research/. -->
 <section class="home-section">
     <h2>Selected Research</h2>
-    {% for paper in site.data.papers %}
+    {% assign newest = site.research | sort: "date" | last %}
     <article class="paper">
-        <p class="paper-meta">{{ paper.venue }}, {{ paper.date }}</p>
-        <h3><a href="{{ paper.link }}">{{ paper.title }}</a></h3>
-        <p class="paper-authors">{{ paper.authors }}</p>
-        <p>{{ paper.summary }}</p>
-        {% if paper.pdf %}<p><a href="{{ paper.pdf }}">PDF</a></p>{% endif %}
+        <p class="paper-meta">{{ newest.venue }}, {{ newest.date | date: "%B %Y" }}</p>
+        <h3><a href="{{ newest.links.first.url }}">{{ newest.title }}</a></h3>
+        <p class="paper-authors">{{ newest.authors }}</p>
+        <p>{{ newest.summary }}</p>
+        <p class="paper-links"><a href="{{ newest.url | relative_url }}">Interactive explanation</a>{% for link in newest.links %}<a href="{{ link.url }}">{{ link.name }}</a>{% endfor %}</p>
     </article>
-    {% endfor %}
-    <p><a href="{{ site.scholar }}">All papers on Google Scholar</a></p>
+    <p class="paper-links"><a href="{{ '/pages/research.html' | relative_url }}">All my research</a><a href="{{ site.scholar }}">Google Scholar</a></p>
 </section>
 
 <!-- Favorites come from _data/favorites.yml. This section stays hidden until that file has entries. -->

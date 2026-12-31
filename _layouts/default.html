@@ -17,6 +17,7 @@
         {% comment %} The version makes browsers load new styles and scripts after each update, instead of a saved copy. {% endcomment %}
         <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
         <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+        {% if page.script %}<script type="module" src="{{ page.script | prepend: '/assets/js/research/' | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
         <link rel="icon" href="{{ '/assets/imgs/profile.png' | relative_url }}" type="image/png">
         {% if page.collection == "posts" or page.math %}
         <script>
@@ -68,6 +69,11 @@
             {% if page.collection == "posts" %}
             <p class="post-meta">{{ page.date | date: "%B %d, %Y" }}</p>
             <h1>{{ page.title }}</h1>
+            {% elsif page.collection == "research" %}
+            <p class="post-meta">{{ page.venue }}, {{ page.date | date: "%B %Y" }}</p>
+            <h1 class="paper-title">{{ page.title }}</h1>
+            <p class="paper-authors">{{ page.authors }}</p>
+            <p class="paper-links">{% for link in page.links %}<a href="{{ link.url }}">{{ link.name }}</a>{% endfor %}<a href="{{ '/pages/research.html' | relative_url }}">All my research</a></p>
             {% endif %}
             {{ content }}
         </main>
